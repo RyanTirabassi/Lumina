@@ -1,0 +1,249 @@
+// lib/screens/Auth/RedefinirSenha3.dart — V7
+// Tela de escolha de canal (email / SMS)
+// Recebe temNumero (bool) vindo do backend via RedefinirSenha2
+// Código só é enviado ao clicar no botão → navega para RedefinirSenha4
+
+import 'package:flutter/material.dart';
+import '../../services/api_service.dart';
+import 'RedefinirSenha4.dart';
+
+class RedefinirSenha3 extends StatefulWidget {
+  final String email;
+  final String novaSenha;
+  final String confirmarSenha;
+  final bool temNumero;
+
+  const RedefinirSenha3({
+    super.key,
+    required this.email,
+    required this.novaSenha,
+    required this.confirmarSenha,
+    required this.temNumero,
+  });
+
+  @override
+  RedefinirSenha3State createState() => RedefinirSenha3State();
+}
+
+class RedefinirSenha3State extends State<RedefinirSenha3> {
+  bool _carregando = false;
+
+  Widget _dot({required double width, required Color color}) {
+    return Container(
+      width: width,
+      height: 13,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(100),
+        color: color,
+      ),
+    );
+  }
+
+  Future<void> _enviarCodigo(String metodo) async {
+    setState(() => _carregando = true);
+    try {
+      final resposta = await ApiService.enviarCodigo(widget.email, metodo);
+      if (!mounted) return;
+
+      if (resposta['sucesso'] == true) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => RedefinirSenha4(
+              email: widget.email,
+              novaSenha: widget.novaSenha,
+              confirmarSenha: widget.confirmarSenha,
+              metodoEscolhido: metodo,
+            ),
+          ),
+        );
+      } else {
+        _snackBar(resposta['mensagem'] ?? 'Erro ao enviar código.', erro: true);
+      }
+    } catch (_) {
+      if (!mounted) return;
+      _snackBar('Erro ao conectar com o servidor.', erro: true);
+    } finally {
+      if (mounted) setState(() => _carregando = false);
+    }
+  }
+
+  void _snackBar(String msg, {required bool erro}) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(msg, style: const TextStyle(color: Colors.white)),
+      backgroundColor: erro ? const Color(0xFFE53E3E) : const Color(0xFF38A169),
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      margin: const EdgeInsets.all(16),
+    ));
+  }
+
+  Widget _telaEscolha() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        RichText(
+          textAlign: TextAlign.center,
+          text: const TextSpan(
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            children: [
+              TextSpan(text: 'Escolha a ', style: TextStyle(color: Colors.black)),
+              TextSpan(text: 'Opção', style: TextStyle(color: Colors.white)),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 46),
+
+        // Botão SMS
+        GestureDetector(
+          onTap: _carregando
+              ? null
+              : () {
+                  if (!widget.temNumero) {
+                    _snackBar('Nenhum número cadastrado. Use o email.', erro: true);
+                    return;
+                  }
+                  _enviarCodigo('sms');
+                },
+          child: SizedBox(
+            width: 304,
+            height: 53,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.black, width: 1),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: const Center(
+                child: Text(
+                  'CÓDIGO DE CONFIRMAÇÃO SERÁ ENVIADO PARA SEU SMS',
+                  style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 46),
+
+        // Botão Email
+        GestureDetector(
+          onTap: _carregando ? null : () => _enviarCodigo('email'),
+          child: SizedBox(
+            width: 304,
+            height: 53,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.black, width: 1),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: const Center(
+                child: Text(
+                  'CÓDIGO DE CONFIRMAÇÃO SERÁ ENVIADO PARA SEU EMAIL',
+                  style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        if (_carregando)
+          const Padding(
+            padding: EdgeInsets.only(top: 24),
+            child: CircularProgressIndicator(),
+          ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFB8CEEA),
+      body: Container(
+        constraints: const BoxConstraints.expand(),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFB8CEEA), Color(0xFF8AA3C2)],
+          ),
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 80),
+                    child: Column(
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 46),
+                          width: 150,
+                          height: 150,
+                          child: Image.network(
+                            'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/gHgnVxyjGG/9v1kxwcs_expires_30_days.png',
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 46),
+                          child: Text(
+                            'Lumina',
+                            style: TextStyle(
+                              color: Color(0xFF2D3748),
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        _telaEscolha(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Container(
+                color: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 29, vertical: 20),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: GestureDetector(
+                        onTap: () => Navigator.pop(context),
+                        child: const Text(
+                          'Anterior',
+                          style: TextStyle(
+                            color: Color.fromARGB(255, 15, 15, 15),
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _dot(width: 13, color: const Color(0xFFCCCCCC)),
+                        const SizedBox(width: 4),
+                        _dot(width: 13, color: const Color(0xFFCCCCCC)),
+                        const SizedBox(width: 4),
+                        _dot(width: 39, color: const Color(0xFFA3A3A3)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
