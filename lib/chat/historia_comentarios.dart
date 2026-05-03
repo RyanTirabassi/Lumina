@@ -38,7 +38,9 @@ class _ModalComentarios extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       child: GestureDetector(
         onTap: () {},
-        child: Container(
+        child: Material(
+          color: Colors.transparent,
+          child: Container(
           height: MediaQuery.sizeOf(context).height * 0.72,
           decoration: const BoxDecoration(
             color: Colors.white,
@@ -62,7 +64,7 @@ class _ModalComentarios extends StatelessWidget {
                 child: Row(
                   children: [
                     const Text('Comentários',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.black)),
                     const Spacer(),
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
@@ -131,7 +133,9 @@ class _ModalComentarios extends StatelessWidget {
                   color: Colors.white,
                   boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 10, offset: const Offset(0, -3))],
                 ),
-                child: Row(
+                child: Material(
+                  color: Colors.transparent,
+                  child: Row(
                   children: [
                     Expanded(
                       child: Container(
@@ -161,9 +165,11 @@ class _ModalComentarios extends StatelessWidget {
                     ),
                   ],
                 ),
+                ),
               ),
             ],
           ),
+        ),
         ),
       ),
     );

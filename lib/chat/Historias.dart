@@ -59,7 +59,7 @@ class HistoriasState extends State<Historias> {
           index: _navIndex,
           onTap: (i) {
             if (i == 2) { showModalAjuda(context); return; }
-            if (i == 0) { Navigator.pop(context); return; }
+            if (i == 0) { Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false); return; }
             if (i == 1) {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const Conquistas()));
               return;

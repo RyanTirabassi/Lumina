@@ -14,91 +14,85 @@ class CardPerfil extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nomeCompleto = '${nome} ${sobrenome}'.trim();
-    final iniciais = '${nome.isNotEmpty ? nome[0] : ''}${sobrenome.isNotEmpty ? sobrenome[0] : ''}'.toUpperCase();
+    final nomeCompleto = '$nome $sobrenome'.trim();
+    final exibir = nomeCompleto.isNotEmpty ? nomeCompleto : 'Usuário';
 
-    return Container(
-      margin: const EdgeInsets.all(15),
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(40),
-        border: Border.all(color: const Color(0x33000000)),
-        boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 4, offset: Offset(0, 4))],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 23),
-            child: Row(
-              children: [
-                // Avatar: foto do usuário, ou padrão
-                Container(
-                  width: 68, height: 68,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFF6E32D8),
-                    border: Border.all(color: Colors.white, width: 2),
-                  ),
-                  child: ClipOval(
-                    child: fotoPath != null && File(fotoPath!).existsSync()
-                      ? Image.file(File(fotoPath!), fit: BoxFit.cover)
-                      : Image.network(_avatarUrl, fit: BoxFit.cover),
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Avatar + nome fora do card
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+          child: Row(
+            children: [
+              Container(
+                width: 80, height: 80,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFF6E32D8),
+                  border: Border.all(color: Colors.white, width: 2),
                 ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(nomeCompleto.isNotEmpty ? nomeCompleto : 'Usuário',
-                        style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 3),
-                    const Padding(
-                      padding: EdgeInsets.only(left: 14),
-                      child: Text('Membro há 1 ano',
-                          style: TextStyle(color: cGrey, fontSize: 11)),
-                    ),
-                  ],
+                child: ClipOval(
+                  child: fotoPath != null && File(fotoPath!).existsSync()
+                    ? Image.file(File(fotoPath!), fit: BoxFit.cover)
+                    : Image.network(_avatarUrl, fit: BoxFit.cover),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
-                Text('Nível 3', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-                Text('Explorador Iniciante', style: TextStyle(color: cGrey, fontSize: 12)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(100),
-              child: const LinearProgressIndicator(
-                value: 250 / 400,
-                minHeight: 10,
-                backgroundColor: Color(0xFFD9D9D9),
-                valueColor: AlwaysStoppedAnimation<Color>(cBlue),
               ),
-            ),
+              const SizedBox(width: 14),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(exibir,
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 3),
+                  const Text('Membro há 1 ano',
+                      style: TextStyle(color: cGrey, fontSize: 12)),
+                ],
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          const Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: EdgeInsets.only(right: 19),
-              child: Text('250/400 pontos para o próximo nível',
-                  style: TextStyle(color: cGrey, fontSize: 8)),
-            ),
+        ),
+
+        // Card branco: só nível + barra
+        Container(
+          margin: const EdgeInsets.fromLTRB(15, 0, 15, 15),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: const Color(0x33000000)),
+            boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 4, offset: Offset(0, 4))],
           ),
-        ],
-      ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: const [
+                  Text('Nível 3', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+                  Text('Explorador Iniciante', style: TextStyle(color: cGrey, fontSize: 12)),
+                ],
+              ),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: const LinearProgressIndicator(
+                  value: 250 / 400,
+                  minHeight: 10,
+                  backgroundColor: Color(0xFFD9D9D9),
+                  valueColor: AlwaysStoppedAnimation<Color>(cBlue),
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Align(
+                alignment: Alignment.centerRight,
+                child: Text('250/400 pontos para o próximo nível',
+                    style: TextStyle(color: cGrey, fontSize: 8)),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

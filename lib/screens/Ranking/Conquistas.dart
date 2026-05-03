@@ -63,7 +63,7 @@ class ConquistasState extends State<Conquistas> with TickerProviderStateMixin {
           index: _navIndex,
           onTap: (i) {
             if (i == 2) { showModalAjuda(context); return; }
-            if (i == 0) { Navigator.pop(context); return; }
+            if (i == 0) { Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false); return; }
             if (i == 3) {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const Historias()));
               return;
@@ -86,7 +86,7 @@ class ConquistasState extends State<Conquistas> with TickerProviderStateMixin {
                 SizedBox(
                   height: 240,
                   child: Transform.translate(
-                    offset: const Offset(0, -30),
+                    offset: const Offset(0, -45),
                     child: Gif(
                       image: const AssetImage('assets/gif/GIF.gif'),
                       controller: _gifController,
