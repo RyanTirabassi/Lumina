@@ -70,7 +70,7 @@ class TelaDeLoginState extends State<TelaDeLogin> {
     // Navega fora do try/catch para não gerar falso erro
     if (sucesso && mounted) {
       await Future.delayed(const Duration(milliseconds: 800));
-      if (mounted) Navigator.pushReplacementNamed(context, '/home');
+      if (mounted) Navigator.pushReplacementNamed(context, '/comoEstaSeSentindo');
     }
   }
 

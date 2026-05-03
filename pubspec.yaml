@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  image_picker: ^1.0.7
+  gif: ^2.1.0
 
   # HTTP: requisições para a API Node.js
   http: ^1.2.1
@@ -29,3 +31,15 @@ flutter:
   assets:
     - assets/balao.png
     - assets/logo.png
+    - assets/Nuvem.png
+    - assets/Balao-Sentimentos.png
+    - assets/Botao.png
+    - assets/logoTelaInicial.png
+    - assets/gif/GIF.gif
+    - assets/icons/Air.png
+    - assets/icons/Brain.png
+    - assets/icons/Chat.png
+    - assets/icons/Heart.png
+    - assets/icons/Today.png
+
+    

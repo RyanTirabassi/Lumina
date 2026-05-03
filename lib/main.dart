@@ -3,7 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'screens/PsiOuPac.dart';
-import 'screens/TelaHome.dart';
+import 'screens/Home/TelaHome.dart';
 import 'screens/TelaDeComoEstaSeSentindo.dart';
 
 void main() {
@@ -19,7 +19,7 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: const PsiOuPac(),
       routes: {
-        '/home': (context) => const TelaHome(),
+        '/home': (context) => const TelaInicial(),
         '/comoEstaSeSentindo': (context) => const TelaDeComoEstaSeSentindo(),
       },
     );

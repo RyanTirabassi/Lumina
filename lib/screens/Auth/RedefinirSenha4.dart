@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../services/api_service.dart';
+import '../TelaDeLogin.dart';
 
 class RedefinirSenha4 extends StatefulWidget {
   final String email;
@@ -268,8 +269,10 @@ class RedefinirSenha4State extends State<RedefinirSenha4> {
         ),
         const SizedBox(height: 32),
         InkWell(
-          onTap: () =>
-              Navigator.of(context).popUntil((route) => route.isFirst),
+          onTap: () => Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (_) => const TelaDeLogin()),
+            (route) => false,
+          ),
           child: Container(
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8), color: Colors.white),

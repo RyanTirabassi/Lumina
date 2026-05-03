@@ -1,14 +1,14 @@
-// Cadastro.dart — V5
-// Alterações em relação ao V4:
-// + _cadastrar(): navegação movida para FORA do try/catch via bool _sucesso
-//   Impede que exceção da rota /home caia no catch e mostre falso erro
+// Cadastro.dart — V6
+// Alterações em relação ao V5:
+// 1. Removidos imports: dart:convert, http, shared_preferences
+// 2. _cadastrar() substituído por _avancar() — sem chamada API
+// 3. Navegação passa email/senha/numero para TermosDeUso
+// Todo o resto (UI, validações, máscara, widgets) idêntico ao V5
 
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
-import 'package:http/http.dart' as http;
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'TermosDeUso.dart';
 
 class Cadastro extends StatefulWidget {
   const Cadastro({super.key});
@@ -30,16 +30,14 @@ class CadastroState extends State<Cadastro> {
   String _erroSenha  = '';
   int    _forcaSenha = 0;
 
-  // ── NOVO V4 ───────────────────────────────────────────────────────────────
+  // V4
   String _erroNumero = '';
 
-  // Máscara: (XX) 9XXXX-XXXX — aceita apenas celular brasileiro
   final _mascaraCelular = MaskTextInputFormatter(
     mask: '(##) #####-####',
     filter: {'#': RegExp(r'[0-9]')},
     type: MaskAutoCompletionType.lazy,
   );
-  // ── FIM NOVO V4 ───────────────────────────────────────────────────────────
 
   static const String _baseUrl = 'http://10.0.2.2:3000/api/auth';
 
@@ -108,9 +106,8 @@ class CadastroState extends State<Cadastro> {
     setState(() { _forcaSenha = forca; _erroSenha = erro; });
   }
 
-  // ── NOVO V4: Validação de celular brasileiro ───────────────────────────────
+  // ── V4: Validação de celular brasileiro ───────────────────────────────────
   void _avaliarNumero() {
-    // Remove tudo que não é número para validar
     final apenasDigitos = _numeroController.text.replaceAll(RegExp(r'\D'), '');
 
     setState(() {
@@ -119,42 +116,40 @@ class CadastroState extends State<Cadastro> {
         return;
       }
 
-      // Deve ter exatamente 11 dígitos: 2 DDD + 9 do celular
       if (apenasDigitos.length != 11) {
         _erroNumero = 'Número incompleto. Ex: (15) 99876-5432';
         return;
       }
 
-      // DDDs válidos no Brasil (ANATEL)
       final ddd = int.parse(apenasDigitos.substring(0, 2));
       const dddsValidos = [
-        11,12,13,14,15,16,17,18,19, // SP
-        21,22,24,                    // RJ
-        27,28,                       // ES
-        31,32,33,34,35,37,38,        // MG
-        41,42,43,44,45,46,           // PR
-        47,48,49,                    // SC
-        51,53,54,55,                 // RS
-        61,                          // DF
-        62,64,                       // GO
-        63,                          // TO
-        65,66,                       // MT
-        67,                          // MS
-        68,                          // AC
-        69,                          // RO
-        71,73,74,75,77,              // BA
-        79,                          // SE
-        81,87,                       // PE
-        82,                          // AL
-        83,                          // PB
-        84,                          // RN
-        85,88,                       // CE
-        86,89,                       // PI
-        91,93,94,                    // PA
-        92,97,                       // AM
-        95,                          // RR
-        96,                          // AP
-        98,99,                       // MA
+        11,12,13,14,15,16,17,18,19,
+        21,22,24,
+        27,28,
+        31,32,33,34,35,37,38,
+        41,42,43,44,45,46,
+        47,48,49,
+        51,53,54,55,
+        61,
+        62,64,
+        63,
+        65,66,
+        67,
+        68,
+        69,
+        71,73,74,75,77,
+        79,
+        81,87,
+        82,
+        83,
+        84,
+        85,88,
+        86,89,
+        91,93,94,
+        92,97,
+        95,
+        96,
+        98,99,
       ];
 
       if (!dddsValidos.contains(ddd)) {
@@ -162,7 +157,6 @@ class CadastroState extends State<Cadastro> {
         return;
       }
 
-      // Celular: 9º dígito deve ser 9
       final nono = apenasDigitos[2];
       if (nono != '9') {
         _erroNumero = 'Deve ser celular (começa com 9). Ex: (15) 99876-5432';
@@ -172,7 +166,6 @@ class CadastroState extends State<Cadastro> {
       _erroNumero = '';
     });
   }
-  // ── FIM NOVO V4 ───────────────────────────────────────────────────────────
 
   // ── Validação final ────────────────────────────────────────────────────────
   String? _validar() {
@@ -191,58 +184,26 @@ class CadastroState extends State<Cadastro> {
     return null;
   }
 
-  // ── Chamada à API ──────────────────────────────────────────────────────────
-  Future<void> _cadastrar() async {
+  // ── V6: Sem API — valida e navega para TermosDeUso ────────────────────────
+  void _avancar() {
     _avaliarEmail();
     _avaliarNumero();
     final erro = _validar();
     if (erro != null) { _snackBar(erro, erro: true); return; }
 
-    setState(() => _carregando = true);
+    final apenasDigitos = _numeroController.text.replaceAll(RegExp(r'\D'), '');
 
-    // _sucesso fica FORA do try/catch.
-    // A navegação só ocorre após o finally, quando _carregando já é false,
-    // evitando que qualquer exceção da navegação caia no catch e mostre erro.
-    bool sucesso = false;
-
-    try {
-      final apenasDigitos = _numeroController.text.replaceAll(RegExp(r'\D'), '');
-
-      final response = await http.post(
-        Uri.parse('$_baseUrl/cadastro'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'email':  _emailController.text.trim(),
-          'senha':  _senhaController.text,
-          'numero': apenasDigitos,
-          'tipo':   'paciente',
-        }),
-      );
-
-      if (!mounted) return;
-      final dados = jsonDecode(response.body) as Map<String, dynamic>;
-
-      if (response.statusCode == 201 && dados['sucesso'] == true) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('lumina_token', dados['token']);
-        await prefs.setString('lumina_usuario', jsonEncode(dados['usuario']));
-        _snackBar('Cadastro realizado com sucesso!', erro: false);
-        sucesso = true; // ← apenas sinaliza, não navega ainda
-      } else {
-        _snackBar(dados['mensagem'] ?? 'Erro ao cadastrar.', erro: true);
-      }
-    } catch (_) {
-      // Só cai aqui se houver erro REAL de conexão com a API
-      if (mounted) _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
-    } finally {
-      if (mounted) setState(() => _carregando = false);
-    }
-
-    // Navega DEPOIS do finally — completamente fora do try/catch
-    if (sucesso && mounted) {
-      await Future.delayed(const Duration(milliseconds: 800));
-      if (mounted) Navigator.pushReplacementNamed(context, '/home');
-    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TermosDeUso(
+          email:   _emailController.text.trim(),
+          senha:   _senhaController.text,
+          numero:  apenasDigitos,
+          baseUrl: _baseUrl,
+        ),
+      ),
+    );
   }
 
   void _snackBar(String msg, {required bool erro}) {
@@ -278,7 +239,7 @@ class CadastroState extends State<Cadastro> {
                 children: [
                   const SizedBox(height: 55),
 
-                  // Logo — IGUAL AO ORIGINAL
+                  // Logo
                   Image.network(
                     "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/st3ywg85_expires_30_days.png",
                     width: 150,
@@ -288,7 +249,7 @@ class CadastroState extends State<Cadastro> {
 
                   const SizedBox(height: 55),
 
-                  // Lumina — IGUAL AO ORIGINAL
+                  // Lumina
                   const Text(
                     "Lumina",
                     style: TextStyle(
@@ -300,7 +261,7 @@ class CadastroState extends State<Cadastro> {
 
                   const SizedBox(height: 55),
 
-                  // Subtítulo — IGUAL AO ORIGINAL
+                  // Subtítulo
                   const Text(
                     "Seu espaço de apoio emocional",
                     style: TextStyle(color: Color(0xFF718096), fontSize: 14),
@@ -400,7 +361,7 @@ class CadastroState extends State<Cadastro> {
 
                   const SizedBox(height: 16),
 
-                  // ── Campo Número — ALTERADO V4: máscara + validação celular
+                  // Campo Número — V4
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -437,11 +398,10 @@ class CadastroState extends State<Cadastro> {
                         ),
                     ],
                   ),
-                  // ── FIM ALTERAÇÃO V4
 
                   const SizedBox(height: 26),
 
-                  // Checkbox + Termos — IGUAL AO ORIGINAL
+                  // Checkbox + Termos
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -485,9 +445,9 @@ class CadastroState extends State<Cadastro> {
 
                   const SizedBox(height: 26),
 
-                  // Botão Cadastrar — V3
+                  // Botão Cadastrar — V6: chama _avancar (sem API)
                   GestureDetector(
-                    onTap: (_concordo && !_carregando) ? _cadastrar : null,
+                    onTap: (_concordo && !_carregando) ? _avancar : null,
                     child: Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
@@ -531,7 +491,7 @@ class CadastroState extends State<Cadastro> {
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
-// WIDGET: Indicador de força da senha — V3, IGUAL
+// WIDGET: Indicador de força da senha — V3
 // ══════════════════════════════════════════════════════════════════════════════
 class _IndicadorForca extends StatelessWidget {
   final int forca;
@@ -571,7 +531,7 @@ class _IndicadorForca extends StatelessWidget {
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
-// WIDGETS PRIVADOS — IGUAIS AO ORIGINAL
+// WIDGETS PRIVADOS
 // ══════════════════════════════════════════════════════════════════════════════
 class _CampoTexto extends StatelessWidget {
   final TextEditingController controller;
