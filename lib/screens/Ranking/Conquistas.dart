@@ -7,6 +7,7 @@ import 'package:gif/gif.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../Home/home_header.dart';
 import '../Home/modal_ajuda.dart';
+import '../../chat/Historias.dart';
 import 'conquistas_header.dart';
 import 'conquistas_cards.dart';
 
@@ -63,6 +64,10 @@ class ConquistasState extends State<Conquistas> with TickerProviderStateMixin {
           onTap: (i) {
             if (i == 2) { showModalAjuda(context); return; }
             if (i == 0) { Navigator.pop(context); return; }
+            if (i == 3) {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const Historias()));
+              return;
+            }
             setState(() => _navIndex = i);
           },
         ),
@@ -70,6 +75,7 @@ class ConquistasState extends State<Conquistas> with TickerProviderStateMixin {
       body: Stack(
         children: [
           SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
             padding: EdgeInsets.only(bottom: 78 + bp),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,16 +83,18 @@ class ConquistasState extends State<Conquistas> with TickerProviderStateMixin {
                 const ConquistasHeader(),
                 CardPerfil(nome: _nome, sobrenome: _sobrenome, fotoPath: _fotoPath),
                 const CardSuasConquistas(),
-                const SizedBox(height: 1),
-                Transform.translate(
-                  offset: const Offset(0, -60),
-                  child: Gif(
-                    image: const AssetImage('assets/gif/GIF.gif'),
-                    controller: _gifController,
-                    width: double.infinity,
-                    height: 240,
-                    fit: BoxFit.contain,
-                    onFetchCompleted: () => _gifController.repeat(),
+                SizedBox(
+                  height: 240,
+                  child: Transform.translate(
+                    offset: const Offset(0, -30),
+                    child: Gif(
+                      image: const AssetImage('assets/gif/GIF.gif'),
+                      controller: _gifController,
+                      width: double.infinity,
+                      height: 240,
+                      fit: BoxFit.contain,
+                      onFetchCompleted: () => _gifController.repeat(),
+                    ),
                   ),
                 ),
               ],

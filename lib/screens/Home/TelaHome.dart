@@ -11,6 +11,7 @@ import 'home_header.dart';
 import 'home_cards.dart';
 import 'modal_ajuda.dart';
 import '../Ranking/Conquistas.dart';
+import '../../chat/Historias.dart';
 
 class TelaInicial extends StatefulWidget {
   const TelaInicial({super.key});
@@ -63,6 +64,10 @@ class TelaInicialState extends State<TelaInicial> {
           if (i == 2) { showModalAjuda(context); return; }
           if (i == 1) {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const Conquistas()));
+            return;
+          }
+          if (i == 3) {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const Historias()));
             return;
           }
           setState(() => _navIndex = i);
