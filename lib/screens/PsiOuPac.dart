@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'TelaDeLogin.dart';
+import 'Psicologo/TelaDeLoginPsicologo.dart';
 
 class PsiOuPac extends StatefulWidget {
   const PsiOuPac({super.key});
@@ -14,7 +15,6 @@ class PsiOuPacState extends State<PsiOuPac> {
     final size = MediaQuery.of(context).size;
     final w = size.width;
     final h = size.height;
-    // Frame Figma: 430 x 945
     final sx = w / 430;
     final sy = h / 945;
 
@@ -33,7 +33,7 @@ class PsiOuPacState extends State<PsiOuPac> {
         child: SafeArea(
           child: Stack(
             children: [
-              // Logo SEM círculo
+              // Logo
               Positioned(
                 left: 140 * sx,
                 top: 45 * sy,
@@ -147,7 +147,12 @@ class PsiOuPacState extends State<PsiOuPac> {
                   imageUrl:
                       "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/k92iv6na_expires_30_days.png",
                   onTap: () {
-                    // TODO: navegar para tela de Psicólogo
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TelaDeLoginPsicologo(),
+                      ),
+                    );
                   },
                 ),
               ),
