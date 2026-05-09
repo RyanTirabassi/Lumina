@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'CadastroPsicologo.dart';
-import '../Auth/RedefinirSenha.dart';
+import 'Auth/RedefinirSenhaPsi2.dart';
 
 class TelaDeLoginPsicologo extends StatefulWidget {
   const TelaDeLoginPsicologo({super.key});
@@ -17,10 +17,10 @@ class TelaDeLoginPsicologo extends StatefulWidget {
 class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _senhaController = TextEditingController();
-  final TextEditingController _cipController   = TextEditingController();
+  final TextEditingController _cipController = TextEditingController();
 
   bool _senhaVisivel = false;
-  bool _carregando   = false;
+  bool _carregando = false;
 
   static const String _baseUrl = 'http://10.0.2.2:3000/api/psicologo/auth';
 
@@ -35,7 +35,7 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
   Future<void> _login() async {
     final email = _emailController.text.trim();
     final senha = _senhaController.text;
-    final cip   = _cipController.text.trim();
+    final cip = _cipController.text.trim();
 
     if (email.isEmpty || senha.isEmpty || cip.isEmpty) {
       _snackBar('Preencha email, senha e CIP.', erro: true);
@@ -57,7 +57,7 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
 
       if (response.statusCode == 200 && dados['sucesso'] == true) {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('lumina_token',   dados['token']);
+        await prefs.setString('lumina_token', dados['token']);
         await prefs.setString('lumina_usuario', jsonEncode(dados['usuario']));
         _snackBar('Login realizado com sucesso!', erro: false);
         sucesso = true;
@@ -65,7 +65,8 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
         _snackBar(dados['mensagem'] ?? 'Credenciais inválidas.', erro: true);
       }
     } catch (_) {
-      if (mounted) _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
+      if (mounted)
+        _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
     } finally {
       if (mounted) setState(() => _carregando = false);
     }
@@ -77,13 +78,17 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
   }
 
   void _snackBar(String msg, {required bool erro}) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
-      backgroundColor: erro ? const Color(0xFFE53E3E) : const Color(0xFF38A169),
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      margin: const EdgeInsets.all(16),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg, style: const TextStyle(color: Colors.white)),
+        backgroundColor: erro
+            ? const Color(0xFFE53E3E)
+            : const Color(0xFF38A169),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        margin: const EdgeInsets.all(16),
+      ),
+    );
   }
 
   @override
@@ -107,8 +112,8 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
               children: [
                 const SizedBox(height: 60),
 
-                Image.network(
-                  "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/bhrfedcc_expires_30_days.png",
+                Image.asset(
+                  'assets/logo.png',
                   width: 150,
                   height: 150,
                   fit: BoxFit.contain,
@@ -166,7 +171,11 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                           borderRadius: BorderRadius.circular(8),
                           color: Colors.white,
                           boxShadow: const [
-                            BoxShadow(color: Color(0x1C000000), blurRadius: 3, offset: Offset(0, 1)),
+                            BoxShadow(
+                              color: Color(0x1C000000),
+                              blurRadius: 3,
+                              offset: Offset(0, 1),
+                            ),
                           ],
                         ),
                         child: TextField(
@@ -174,8 +183,14 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                           obscureText: !_senhaVisivel,
                           decoration: InputDecoration(
                             hintText: "Senha",
-                            hintStyle: const TextStyle(color: Color(0xFF4A5568), fontSize: 14),
-                            prefixIcon: const Icon(Icons.lock_outline, color: Color(0xFF718096)),
+                            hintStyle: const TextStyle(
+                              color: Color(0xFF4A5568),
+                              fontSize: 14,
+                            ),
+                            prefixIcon: const Icon(
+                              Icons.lock_outline,
+                              color: Color(0xFF718096),
+                            ),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 _senhaVisivel
@@ -183,10 +198,14 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                                     : Icons.visibility_off_outlined,
                                 color: const Color(0xFF718096),
                               ),
-                              onPressed: () => setState(() => _senhaVisivel = !_senhaVisivel),
+                              onPressed: () => setState(
+                                () => _senhaVisivel = !_senhaVisivel,
+                              ),
                             ),
                             border: InputBorder.none,
-                            contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 16,
+                            ),
                           ),
                         ),
                       ),
@@ -212,7 +231,11 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(8),
                             boxShadow: const [
-                              BoxShadow(color: Color(0x1C000000), blurRadius: 4, offset: Offset(0, 2)),
+                              BoxShadow(
+                                color: Color(0x1C000000),
+                                blurRadius: 4,
+                                offset: Offset(0, 2),
+                              ),
                             ],
                           ),
                           child: InkWell(
@@ -225,7 +248,10 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                                       height: 20,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2.5,
-                                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF517DCE)),
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              Color(0xFF517DCE),
+                                            ),
                                       ),
                                     )
                                   : const Text(
@@ -248,12 +274,20 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                         children: [
                           const Text(
                             "Esqueceu sua senha? ",
-                            style: TextStyle(color: Color(0xFF2D3748), fontSize: 13),
+                            style: TextStyle(
+                              color: Color(0xFF2D3748),
+                              fontSize: 13,
+                            ),
                           ),
                           GestureDetector(
                             onTap: () => Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => const RedefinirSenha()),
+                              MaterialPageRoute(
+                                builder: (_) => const RedefinirSenhaPsi2(
+                                  novaSenha: '',
+                                  confirmarSenha: '',
+                                ),
+                              ),
                             ),
                             child: const Text(
                               "Recuperar",
@@ -275,12 +309,17 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                         children: [
                           const Text(
                             "Não tem uma conta? ",
-                            style: TextStyle(color: Color(0xFF2D3748), fontSize: 13),
+                            style: TextStyle(
+                              color: Color(0xFF2D3748),
+                              fontSize: 13,
+                            ),
                           ),
                           GestureDetector(
                             onTap: () => Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => const CadastroPsicologo()),
+                              MaterialPageRoute(
+                                builder: (_) => const CadastroPsicologo(),
+                              ),
                             ),
                             child: const Text(
                               "Cadastre-se",
@@ -299,15 +338,28 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
 
                       const Row(
                         children: [
-                          Expanded(child: Divider(color: Color(0xFFE2E8F0), thickness: 1)),
+                          Expanded(
+                            child: Divider(
+                              color: Color(0xFFE2E8F0),
+                              thickness: 1,
+                            ),
+                          ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 12),
                             child: Text(
                               "Ou entre com",
-                              style: TextStyle(color: Color(0xFF2D3748), fontSize: 13),
+                              style: TextStyle(
+                                color: Color(0xFF2D3748),
+                                fontSize: 13,
+                              ),
                             ),
                           ),
-                          Expanded(child: Divider(color: Color(0xFFE2E8F0), thickness: 1)),
+                          Expanded(
+                            child: Divider(
+                              color: Color(0xFFE2E8F0),
+                              thickness: 1,
+                            ),
+                          ),
                         ],
                       ),
 
@@ -316,7 +368,11 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _BotaoSocial(icon: Icons.facebook, color: const Color(0xFF1877F2), onTap: () {}),
+                          _BotaoSocial(
+                            icon: Icons.facebook,
+                            color: const Color(0xFF1877F2),
+                            onTap: () {},
+                          ),
                           const SizedBox(width: 20),
                           GestureDetector(
                             onTap: () {},
@@ -327,7 +383,11 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(25),
                                 boxShadow: const [
-                                  BoxShadow(color: Color(0x1C000000), blurRadius: 4, offset: Offset(0, 2)),
+                                  BoxShadow(
+                                    color: Color(0x1C000000),
+                                    blurRadius: 4,
+                                    offset: Offset(0, 2),
+                                  ),
                                 ],
                               ),
                               child: Padding(
@@ -342,7 +402,11 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
                             ),
                           ),
                           const SizedBox(width: 20),
-                          _BotaoSocial(icon: Icons.apple, color: Colors.black, onTap: () {}),
+                          _BotaoSocial(
+                            icon: Icons.apple,
+                            color: Colors.black,
+                            onTap: () {},
+                          ),
                         ],
                       ),
 
@@ -379,7 +443,11 @@ class _Campo extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         color: Colors.white,
         boxShadow: const [
-          BoxShadow(color: Color(0x1C000000), blurRadius: 3, offset: Offset(0, 1)),
+          BoxShadow(
+            color: Color(0x1C000000),
+            blurRadius: 3,
+            offset: Offset(0, 1),
+          ),
         ],
       ),
       child: TextField(
@@ -404,7 +472,11 @@ class _BotaoSocial extends StatelessWidget {
   final Color color;
   final VoidCallback onTap;
 
-  const _BotaoSocial({required this.icon, required this.color, required this.onTap});
+  const _BotaoSocial({
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -417,7 +489,11 @@ class _BotaoSocial extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(25),
           boxShadow: const [
-            BoxShadow(color: Color(0x1C000000), blurRadius: 4, offset: Offset(0, 2)),
+            BoxShadow(
+              color: Color(0x1C000000),
+              blurRadius: 4,
+              offset: Offset(0, 2),
+            ),
           ],
         ),
         child: Icon(icon, color: color, size: 28),

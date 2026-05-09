@@ -185,8 +185,8 @@ class RedefinirSenha3State extends State<RedefinirSenha3> {
                           margin: const EdgeInsets.only(bottom: 46),
                           width: 150,
                           height: 150,
-                          child: Image.network(
-                            'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/gHgnVxyjGG/9v1kxwcs_expires_30_days.png',
+                          child: Image.asset(
+                            'assets/logo.png',
                             fit: BoxFit.fill,
                           ),
                         ),

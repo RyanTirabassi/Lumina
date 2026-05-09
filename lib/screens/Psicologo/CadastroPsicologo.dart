@@ -311,8 +311,8 @@ class CadastroPsicologoState extends State<CadastroPsicologo> {
                   const SizedBox(height: 55),
 
                   // Logo
-                  Image.network(
-                    "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/st3ywg85_expires_30_days.png",
+                  Image.asset(
+                   'assets/logo.png',
                     width: 150,
                     height: 150,
                     fit: BoxFit.contain,

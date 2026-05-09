@@ -81,8 +81,8 @@ class TelaHomeState extends State<TelaHome>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.network(
-                    "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/bhrfedcc_expires_30_days.png",
+                  Image.asset(
+                    'assets/logo.png',
                     width: 160,
                     height: 160,
                     fit: BoxFit.contain,

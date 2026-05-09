@@ -83,8 +83,8 @@ class TermosDeUsoState extends State<TermosDeUso> {
 
                 // ── Logo centralizado ──────────────────────────────────────
                 Center(
-                  child: Image.network(
-                    "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/st3ywg85_expires_30_days.png",
+                  child: Image.asset(
+                    'assets/logo.png',
                     width: 90,
                     height: 90,
                     fit: BoxFit.contain,

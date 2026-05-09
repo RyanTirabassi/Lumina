@@ -41,5 +41,10 @@ flutter:
     - assets/icons/Chat.png
     - assets/icons/Heart.png
     - assets/icons/Today.png
+    - assets/Avatar.png
+    - assets/Mesa.png
+    - assets/Paciente.png
+    - assets/Psicologo.png
+    - assets/Robo.png
 
     

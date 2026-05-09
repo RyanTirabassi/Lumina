@@ -69,12 +69,12 @@ class PsiOuPacState extends State<PsiOuPac> {
                 ),
               ),
 
-              // Robô
+              // Robô ← asset local
               Positioned(
                 left: 90 * sx,
                 top: 362 * sy,
-                child: Image.network(
-                  "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/aovikqx7_expires_30_days.png",
+                child: Image.asset(
+                  'assets/Robo.png',
                   width: 361 * sx,
                   height: 300 * sy,
                   fit: BoxFit.contain,
@@ -115,7 +115,7 @@ class PsiOuPacState extends State<PsiOuPac> {
                 ),
               ),
 
-              // Botão Paciente
+              // Botão Paciente ← asset local
               Positioned(
                 left: 50 * sx,
                 top: 652 * sy,
@@ -123,8 +123,7 @@ class PsiOuPacState extends State<PsiOuPac> {
                   label: "Paciente",
                   width: 158 * sx,
                   height: 201 * sy,
-                  imageUrl:
-                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/pasi69ch_expires_30_days.png",
+                  imagePath: 'assets/Paciente.png',
                   onTap: () {
                     Navigator.push(
                       context,
@@ -136,7 +135,7 @@ class PsiOuPacState extends State<PsiOuPac> {
                 ),
               ),
 
-              // Botão Psicólogo
+              // Botão Psicólogo ← asset local
               Positioned(
                 left: 222 * sx,
                 top: 652 * sy,
@@ -144,8 +143,7 @@ class PsiOuPacState extends State<PsiOuPac> {
                   label: "Psicólogo",
                   width: 158 * sx,
                   height: 201 * sy,
-                  imageUrl:
-                      "https://storage.googleapis.com/tagjs-prod.appspot.com/v1/g1iehVKFu5/k92iv6na_expires_30_days.png",
+                  imagePath: 'assets/Psicologo.png',
                   onTap: () {
                     Navigator.push(
                       context,
@@ -166,14 +164,14 @@ class PsiOuPacState extends State<PsiOuPac> {
 
 class _BotaoLogin extends StatefulWidget {
   final String label;
-  final String imageUrl;
+  final String imagePath;
   final VoidCallback onTap;
   final double width;
   final double height;
 
   const _BotaoLogin({
     required this.label,
-    required this.imageUrl,
+    required this.imagePath,
     required this.onTap,
     required this.width,
     required this.height,
@@ -222,8 +220,8 @@ class _BotaoLoginState extends State<_BotaoLogin> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.network(
-                widget.imageUrl,
+              Image.asset(
+                widget.imagePath,
                 width: widget.width * 0.63,
                 height: widget.height * 0.5,
                 fit: BoxFit.contain,
