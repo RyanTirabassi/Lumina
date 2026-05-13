@@ -311,6 +311,7 @@ class _StatsGrid extends StatelessWidget {
         crossAxisCount: 2,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
         childAspectRatio: 1.8,

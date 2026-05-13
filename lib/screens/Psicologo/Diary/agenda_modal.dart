@@ -3,6 +3,7 @@
 // Campos: dia, horário início, duração, canal
 
 import 'package:flutter/material.dart';
+import 'agenda_model.dart';
 
 void mostrarModalAdicionarHorario(BuildContext context) {
   showModalBottomSheet(
@@ -32,10 +33,12 @@ class _ModalAdicionarHorarioState extends State<_ModalAdicionarHorario>
   int    _duracaoIdx      = 1; // 30/45/60/90 min
   int    _canalIdx        = 0; // Videochamada / Presencial
   bool   _salvo           = false;
+  Consulta? _consultaConflito; // conflito detectado
 
-  static const _dias     = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
-  static const _duracoes = ['30 min', '45 min', '60 min', '90 min'];
-  static const _canais   = ['Videochamada', 'Presencial'];
+  static const _dias          = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+  static const _duracoes      = ['30 min', '45 min', '60 min', '90 min'];
+  static const _duracaoMin    = [30, 45, 60, 90];
+  static const _canais        = ['Videochamada', 'Presencial'];
 
   @override
   void initState() {
@@ -54,7 +57,38 @@ class _ModalAdicionarHorarioState extends State<_ModalAdicionarHorario>
   String get _horarioFormatado =>
       '${_horaSelecionada.toString().padLeft(2, '0')}:${_minSelecionado.toString().padLeft(2, '0')}';
 
+  // ── Converte "HH:MM" em minutos totais ───────────────────────────────────────
+  int _toMinutos(String horario) {
+    final partes = horario.split(':');
+    return int.parse(partes[0]) * 60 + int.parse(partes[1]);
+  }
+
+  // ── Verifica se o novo horário conflita com alguma consulta existente ─────────
+  Consulta? _verificarConflito() {
+    final novoInicio = _horaSelecionada * 60 + _minSelecionado;
+    final novoFim    = novoInicio + _duracaoMin[_duracaoIdx];
+
+    final consultas = consultasPorDia[_diaSelecionado] ?? [];
+    for (final c in consultas) {
+      if (c.status == StatusConsulta.cancelado) continue;
+      final existInicio = _toMinutos(c.horario);
+      final existFim    = existInicio + c.duracao;
+      // Há conflito se os intervalos se sobrepõem
+      if (novoInicio < existFim && novoFim > existInicio) return c;
+    }
+    return null;
+  }
+
   void _salvar() async {
+    // Limpa conflito anterior
+    setState(() => _consultaConflito = null);
+
+    final conflito = _verificarConflito();
+    if (conflito != null) {
+      setState(() => _consultaConflito = conflito);
+      return; // bloqueia o salvamento
+    }
+
     setState(() => _salvo = true);
     await Future.delayed(const Duration(milliseconds: 1400));
     if (mounted) Navigator.pop(context);
@@ -331,21 +365,62 @@ class _ModalAdicionarHorarioState extends State<_ModalAdicionarHorario>
 
         const SizedBox(height: 28),
 
+        // ── Banner de conflito ────────────────────────────────────────────────
+        if (_consultaConflito != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE74C3C).withOpacity(0.15),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFE74C3C).withOpacity(0.5)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.warning_amber_rounded, color: Color(0xFFE74C3C), size: 22),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Conflito de horário',
+                            style: TextStyle(color: Color(0xFFE74C3C), fontSize: 13, fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 3),
+                        Text(
+                          'Você já possui uma consulta com ${_consultaConflito!.paciente} às ${_consultaConflito!.horario} (${_consultaConflito!.duracao} min).',
+                          style: TextStyle(color: Colors.white.withOpacity(0.75), fontSize: 11, height: 1.4),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
         // ── Botão Salvar ──────────────────────────────────────────────────────
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: GestureDetector(
             onTap: _salvar,
-            child: Container(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
               height: 56,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF517DCE), Color(0xFF4ECDC4)],
+                gradient: LinearGradient(
+                  colors: _consultaConflito != null
+                      ? [const Color(0xFFE74C3C), const Color(0xFFC0392B)]
+                      : [const Color(0xFF517DCE), const Color(0xFF4ECDC4)],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF517DCE).withOpacity(0.4),
+                    color: (_consultaConflito != null
+                            ? const Color(0xFFE74C3C)
+                            : const Color(0xFF517DCE))
+                        .withOpacity(0.4),
                     blurRadius: 16, offset: const Offset(0, 6),
                   ),
                 ],
@@ -353,10 +428,17 @@ class _ModalAdicionarHorarioState extends State<_ModalAdicionarHorario>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.check_rounded, color: Colors.white, size: 20),
+                  Icon(
+                    _consultaConflito != null
+                        ? Icons.block_rounded
+                        : Icons.check_rounded,
+                    color: Colors.white, size: 20,
+                  ),
                   const SizedBox(width: 8),
                   Text(
-                    'Salvar — $_horarioFormatado · ${_duracoes[_duracaoIdx]}',
+                    _consultaConflito != null
+                        ? 'Horário indisponível'
+                        : 'Salvar — $_horarioFormatado · ${_duracoes[_duracaoIdx]}',
                     style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
                   ),
                 ],

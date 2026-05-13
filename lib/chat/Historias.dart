@@ -6,6 +6,8 @@ import '../screens/Home/home_widgets.dart';
 import '../screens/Home/modal_ajuda.dart';
 import '../screens/Ranking/Conquistas.dart';
 import 'AdicionarRelato.dart';
+import 'grupos_screen.dart';
+import 'mensagens_screen.dart';
 import 'historia_curtida.dart';
 import 'historia_comentarios.dart';
 
@@ -115,7 +117,11 @@ class HistoriasState extends State<Historias> {
                 final sel = i == _tabIndex;
                 return Expanded(
                   child: GestureDetector(
-                    onTap: () => setState(() => _tabIndex = i),
+                    onTap: () {
+                      if (i == 1) Navigator.push(context, _semAnimacao(const GruposScreen()));
+                      if (i == 2) Navigator.push(context, _semAnimacao(const MensagensScreen()));
+                      // i == 0: já está em Histórias, não faz nada
+                    },
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
@@ -173,6 +179,12 @@ class HistoriasState extends State<Historias> {
     );
   }
 }
+
+PageRouteBuilder _semAnimacao(Widget tela) => PageRouteBuilder(
+  pageBuilder: (_, __, ___) => tela,
+  transitionDuration: Duration.zero,
+  reverseTransitionDuration: Duration.zero,
+);
 
 // ── Card de história ──────────────────────────────────────────────────────────
 class _CardHistoria extends StatelessWidget {
