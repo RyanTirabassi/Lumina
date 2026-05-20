@@ -37,7 +37,8 @@ class CadastroPsicologoState extends State<CadastroPsicologo> {
     type: MaskAutoCompletionType.lazy,
   );
 
-  static const String _baseUrl = 'http://10.0.2.2:3000/api/psicologo/auth';
+  static const String _baseUrl =
+      'https://lumina-api-production-26c8.up.railway.app/api/psicologo/auth';
 
   @override
   void initState() {
@@ -312,7 +313,7 @@ class CadastroPsicologoState extends State<CadastroPsicologo> {
 
                   // Logo
                   Image.asset(
-                   'assets/logo.png',
+                    'assets/logo.png',
                     width: 150,
                     height: 150,
                     fit: BoxFit.contain,

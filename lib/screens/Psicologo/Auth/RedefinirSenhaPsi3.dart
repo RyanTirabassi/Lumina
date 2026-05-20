@@ -9,7 +9,7 @@ class RedefinirSenhaPsi3 extends StatefulWidget {
   final String email;
   final String novaSenha;
   final String confirmarSenha;
-  final bool   temNumero;
+  final bool temNumero;
 
   const RedefinirSenhaPsi3({
     super.key,
@@ -26,7 +26,8 @@ class RedefinirSenhaPsi3 extends StatefulWidget {
 class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
   bool _carregando = false;
 
-  static const _baseUrl = 'http://10.0.2.2:3000/api/psicologo/auth';
+  static const _baseUrl =
+      'https://lumina-api-production-26c8.up.railway.app/api/psicologo/auth';
 
   Future<void> _enviarCodigo(String metodo) async {
     if (metodo == 'sms' && !widget.temNumero) {
@@ -44,14 +45,17 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
       final dados = jsonDecode(response.body) as Map<String, dynamic>;
 
       if (dados['sucesso'] == true) {
-        Navigator.push(context, MaterialPageRoute(
-          builder: (_) => RedefinirSenhaPsi4(
-            email:           widget.email,
-            novaSenha:       widget.novaSenha,
-            confirmarSenha:  widget.confirmarSenha,
-            metodoEscolhido: metodo,
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => RedefinirSenhaPsi4(
+              email: widget.email,
+              novaSenha: widget.novaSenha,
+              confirmarSenha: widget.confirmarSenha,
+              metodoEscolhido: metodo,
+            ),
           ),
-        ));
+        );
       } else {
         _snackBar(dados['mensagem'] ?? 'Erro ao enviar código.', erro: true);
       }
@@ -63,19 +67,27 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
   }
 
   void _snackBar(String msg, {required bool erro}) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
-      backgroundColor: erro ? const Color(0xFFE53E3E) : const Color(0xFF38A169),
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      margin: const EdgeInsets.all(16),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg, style: const TextStyle(color: Colors.white)),
+        backgroundColor: erro
+            ? const Color(0xFFE53E3E)
+            : const Color(0xFF38A169),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        margin: const EdgeInsets.all(16),
+      ),
+    );
   }
 
   Widget _dot({required double width, required Color color}) => Container(
-        width: width, height: 13,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(100), color: color),
-      );
+    width: width,
+    height: 13,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(100),
+      color: color,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -102,22 +114,41 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
                       children: [
                         Container(
                           margin: const EdgeInsets.only(bottom: 46),
-                          width: 150, height: 150,
-                          child: Image.asset('assets/logo.png', fit: BoxFit.fill),
+                          width: 150,
+                          height: 150,
+                          child: Image.asset(
+                            'assets/logo.png',
+                            fit: BoxFit.fill,
+                          ),
                         ),
                         const Padding(
                           padding: EdgeInsets.only(bottom: 46),
-                          child: Text('Lumina',
-                              style: TextStyle(color: Color(0xFF2D3748), fontSize: 32, fontWeight: FontWeight.bold)),
+                          child: Text(
+                            'Lumina',
+                            style: TextStyle(
+                              color: Color(0xFF2D3748),
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
 
                         RichText(
                           textAlign: TextAlign.center,
                           text: const TextSpan(
-                            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                            ),
                             children: [
-                              TextSpan(text: 'Escolha a ', style: TextStyle(color: Colors.black)),
-                              TextSpan(text: 'Opção', style: TextStyle(color: Colors.white)),
+                              TextSpan(
+                                text: 'Escolha a ',
+                                style: TextStyle(color: Colors.black),
+                              ),
+                              TextSpan(
+                                text: 'Opção',
+                                style: TextStyle(color: Colors.white),
+                              ),
                             ],
                           ),
                         ),
@@ -126,18 +157,28 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
 
                         // Botão SMS
                         GestureDetector(
-                          onTap: _carregando ? null : () => _enviarCodigo('sms'),
+                          onTap: _carregando
+                              ? null
+                              : () => _enviarCodigo('sms'),
                           child: SizedBox(
-                            width: 304, height: 53,
+                            width: 304,
+                            height: 53,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.black, width: 1),
+                                border: Border.all(
+                                  color: Colors.black,
+                                  width: 1,
+                                ),
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               child: const Center(
                                 child: Text(
                                   'CÓDIGO DE CONFIRMAÇÃO SERÁ ENVIADO PARA SEU SMS',
-                                  style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -149,18 +190,28 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
 
                         // Botão Email
                         GestureDetector(
-                          onTap: _carregando ? null : () => _enviarCodigo('email'),
+                          onTap: _carregando
+                              ? null
+                              : () => _enviarCodigo('email'),
                           child: SizedBox(
-                            width: 304, height: 53,
+                            width: 304,
+                            height: 53,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.black, width: 1),
+                                border: Border.all(
+                                  color: Colors.black,
+                                  width: 1,
+                                ),
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               child: const Center(
                                 child: Text(
                                   'CÓDIGO DE CONFIRMAÇÃO SERÁ ENVIADO PARA SEU EMAIL',
-                                  style: TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -180,7 +231,10 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
               ),
               Container(
                 color: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 29, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 29,
+                  vertical: 20,
+                ),
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
@@ -188,8 +242,14 @@ class RedefinirSenhaPsi3State extends State<RedefinirSenhaPsi3> {
                       alignment: Alignment.centerLeft,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Text('Anterior',
-                            style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+                        child: const Text(
+                          'Anterior',
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                     Row(

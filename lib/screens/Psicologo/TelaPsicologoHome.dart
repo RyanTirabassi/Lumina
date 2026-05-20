@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'Diary/TelaAgendaPsicologo.dart';
+import 'Pacientes/Meuspacientespsicologo.dart';
+import 'Pacientes/perfil_psicologo_screen.dart';
 
 // ─── CORES (mesmas do paciente) ───────────────────────────────────────────────
 const _teal = Color(0xFF4ECDC4);
@@ -68,6 +70,13 @@ class TelaPsicologoHomeState extends State<TelaPsicologoHome> {
       bottomNavigationBar: _BottomNav(
         index: _navIndex,
         onTap: (i) {
+          if (i == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const MeusPacientesPsicologo()),
+            );
+            return;
+          }
           if (i == 2) {
             Navigator.push(
               context,
@@ -175,22 +184,30 @@ class _Header extends StatelessWidget {
                   ],
                 ),
               ),
-              // Avatar
+              // Avatar — toque navega para PerfilPsicologoScreen
               Positioned(
                 right: 20,
                 bottom: 12,
-                child: Container(
-                  width: _rc(w, 0.15, 58, 70),
-                  height: _rc(w, 0.15, 58, 70),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF6E32D8),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 2),
+                child: GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const PerfilPsicologoScreen(),
+                    ),
                   ),
-                  child: ClipOval(
-                    child: fotoPath != null && File(fotoPath!).existsSync()
-                        ? Image.file(File(fotoPath!), fit: BoxFit.cover)
-                        : Image.asset('assets/Avatar.png', fit: BoxFit.cover),
+                  child: Container(
+                    width: _rc(w, 0.15, 58, 70),
+                    height: _rc(w, 0.15, 58, 70),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF6E32D8),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2),
+                    ),
+                    child: ClipOval(
+                      child: fotoPath != null && File(fotoPath!).existsSync()
+                          ? Image.file(File(fotoPath!), fit: BoxFit.cover)
+                          : Image.asset('assets/Avatar.png', fit: BoxFit.cover),
+                    ),
                   ),
                 ),
               ),

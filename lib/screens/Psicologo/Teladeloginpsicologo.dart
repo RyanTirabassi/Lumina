@@ -22,7 +22,8 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
   bool _senhaVisivel = false;
   bool _carregando = false;
 
-  static const String _baseUrl = 'http://10.0.2.2:3000/api/psicologo/auth';
+  static const String _baseUrl =
+      'https://lumina-api-production-26c8.up.railway.app/api/psicologo/auth';
 
   @override
   void dispose() {

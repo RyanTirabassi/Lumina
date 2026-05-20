@@ -15,10 +15,11 @@ class TelaDeLogin extends StatefulWidget {
 class TelaDeLoginState extends State<TelaDeLogin> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _senhaController = TextEditingController();
-  bool _senhaVisivel  = false;
-  bool _carregando    = false;
+  bool _senhaVisivel = false;
+  bool _carregando = false;
 
-  static const String _baseUrl = 'http://10.0.2.2:3000/api/auth';
+  static const String _baseUrl =
+      'https://lumina-api-production-26c8.up.railway.app/api/auth';
   // Emulador Android  → 10.0.2.2
   // Dispositivo físico → IP da sua máquina (ex: 192.168.1.X)
 
@@ -62,7 +63,8 @@ class TelaDeLoginState extends State<TelaDeLogin> {
         _snackBar(dados['mensagem'] ?? 'Email ou senha inválidos.', erro: true);
       }
     } catch (_) {
-      if (mounted) _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
+      if (mounted)
+        _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
     } finally {
       if (mounted) setState(() => _carregando = false);
     }
@@ -70,18 +72,23 @@ class TelaDeLoginState extends State<TelaDeLogin> {
     // Navega fora do try/catch para não gerar falso erro
     if (sucesso && mounted) {
       await Future.delayed(const Duration(milliseconds: 800));
-      if (mounted) Navigator.pushReplacementNamed(context, '/comoEstaSeSentindo');
+      if (mounted)
+        Navigator.pushReplacementNamed(context, '/comoEstaSeSentindo');
     }
   }
 
   void _snackBar(String msg, {required bool erro}) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
-      backgroundColor: erro ? const Color(0xFFE53E3E) : const Color(0xFF38A169),
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      margin: const EdgeInsets.all(16),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg, style: const TextStyle(color: Colors.white)),
+        backgroundColor: erro
+            ? const Color(0xFFE53E3E)
+            : const Color(0xFF38A169),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        margin: const EdgeInsets.all(16),
+      ),
+    );
   }
   // ── Fim lógica de login ───────────────────────────────────────────────────
 
@@ -244,9 +251,10 @@ class TelaDeLoginState extends State<TelaDeLogin> {
                                       height: 20,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2.5,
-                                        valueColor: AlwaysStoppedAnimation<Color>(
-                                          Color(0xFF517DCE),
-                                        ),
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              Color(0xFF517DCE),
+                                            ),
                                       ),
                                     )
                                   : const Text(
@@ -277,13 +285,13 @@ class TelaDeLoginState extends State<TelaDeLogin> {
                           ),
                           GestureDetector(
                             onTap: () {
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const RedefinirSenha(),
-    ),
-  );
-},
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const RedefinirSenha(),
+                                ),
+                              );
+                            },
                             child: const Text(
                               "Recuperar",
                               style: TextStyle(

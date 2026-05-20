@@ -42,7 +42,9 @@ class RedefinirSenha3State extends State<RedefinirSenha3> {
   Future<void> _enviarCodigo(String metodo) async {
     setState(() => _carregando = true);
     try {
+      print('>>> Enviando código para: ${widget.email} via $metodo');
       final resposta = await ApiService.enviarCodigo(widget.email, metodo);
+      print('>>> Resposta: $resposta');
       if (!mounted) return;
 
       if (resposta['sucesso'] == true) {
@@ -60,7 +62,8 @@ class RedefinirSenha3State extends State<RedefinirSenha3> {
       } else {
         _snackBar(resposta['mensagem'] ?? 'Erro ao enviar código.', erro: true);
       }
-    } catch (_) {
+    } catch (e) {
+      print('>>> ERRO: $e');
       if (!mounted) return;
       _snackBar('Erro ao conectar com o servidor.', erro: true);
     } finally {

@@ -22,10 +22,11 @@ class RedefinirSenhaPsi2 extends StatefulWidget {
 
 class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
   final _emailController = TextEditingController();
-  bool   _carregando = false;
-  String _erroEmail  = '';
+  bool _carregando = false;
+  String _erroEmail = '';
 
-  static const _baseUrl = 'http://10.0.2.2:3000/api/psicologo/auth';
+  static const _baseUrl =
+      'https://lumina-api-production-26c8.up.railway.app/api/psicologo/auth';
 
   @override
   void dispose() {
@@ -38,7 +39,9 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
     setState(() {
       if (email.isEmpty) {
         _erroEmail = '';
-      } else if (!RegExp(r'^[\w\.\+\-]+@[a-zA-Z0-9\-]+\.[a-zA-Z]{2,}$').hasMatch(email)) {
+      } else if (!RegExp(
+        r'^[\w\.\+\-]+@[a-zA-Z0-9\-]+\.[a-zA-Z]{2,}$',
+      ).hasMatch(email)) {
         _erroEmail = 'Digite um email válido. Ex: nome@gmail.com';
       } else {
         _erroEmail = '';
@@ -51,7 +54,10 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
     if (_erroEmail.isNotEmpty) return;
 
     final email = _emailController.text.trim();
-    if (email.isEmpty) { _snackBar('Informe seu email.', erro: true); return; }
+    if (email.isEmpty) {
+      _snackBar('Informe seu email.', erro: true);
+      return;
+    }
 
     setState(() => _carregando = true);
     try {
@@ -64,16 +70,22 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
       final dados = jsonDecode(response.body) as Map<String, dynamic>;
 
       if (dados['sucesso'] == true) {
-        Navigator.push(context, MaterialPageRoute(
-          builder: (_) => RedefinirSenhaPsi3(
-            email:           email,
-            novaSenha:       widget.novaSenha,
-            confirmarSenha:  widget.confirmarSenha,
-            temNumero:       dados['temNumero'] == true,
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => RedefinirSenhaPsi3(
+              email: email,
+              novaSenha: widget.novaSenha,
+              confirmarSenha: widget.confirmarSenha,
+              temNumero: dados['temNumero'] == true,
+            ),
           ),
-        ));
+        );
       } else {
-        _snackBar(dados['mensagem'] ?? 'Email inválido ou não cadastrado.', erro: true);
+        _snackBar(
+          dados['mensagem'] ?? 'Email inválido ou não cadastrado.',
+          erro: true,
+        );
       }
     } catch (_) {
       if (mounted) _snackBar('Erro ao conectar com o servidor.', erro: true);
@@ -83,22 +95,27 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
   }
 
   void _snackBar(String msg, {required bool erro}) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
-      backgroundColor: erro ? const Color(0xFFE53E3E) : const Color(0xFF38A169),
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      margin: const EdgeInsets.all(16),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg, style: const TextStyle(color: Colors.white)),
+        backgroundColor: erro
+            ? const Color(0xFFE53E3E)
+            : const Color(0xFF38A169),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        margin: const EdgeInsets.all(16),
+      ),
+    );
   }
 
   Widget _dot({required double width, required bool active}) => Container(
-        width: width, height: 13,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(100),
-          color: active ? const Color(0xFFA3A3A3) : const Color(0xFF8AA3C2),
-        ),
-      );
+    width: width,
+    height: 13,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(100),
+      color: active ? const Color(0xFFA3A3A3) : const Color(0xFF8AA3C2),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -125,13 +142,23 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
                       children: [
                         Container(
                           margin: const EdgeInsets.only(bottom: 24),
-                          width: 150, height: 150,
-                          child: Image.asset('assets/logo.png', fit: BoxFit.fill),
+                          width: 150,
+                          height: 150,
+                          child: Image.asset(
+                            'assets/logo.png',
+                            fit: BoxFit.fill,
+                          ),
                         ),
                         const Padding(
                           padding: EdgeInsets.only(bottom: 24),
-                          child: Text("Lumina",
-                              style: TextStyle(color: Color(0xFF2D3748), fontSize: 32, fontWeight: FontWeight.bold)),
+                          child: Text(
+                            "Lumina",
+                            style: TextStyle(
+                              color: Color(0xFF2D3748),
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                         Container(
                           margin: const EdgeInsets.only(bottom: 32),
@@ -139,11 +166,23 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
                           child: RichText(
                             textAlign: TextAlign.center,
                             text: const TextSpan(
-                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
                               children: [
-                                TextSpan(text: "Informe seu ", style: TextStyle(color: Colors.black)),
-                                TextSpan(text: "E-MAIL", style: TextStyle(color: Colors.white)),
-                                TextSpan(text: " para a redefinição de senha", style: TextStyle(color: Colors.black)),
+                                TextSpan(
+                                  text: "Informe seu ",
+                                  style: TextStyle(color: Colors.black),
+                                ),
+                                TextSpan(
+                                  text: "E-MAIL",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                TextSpan(
+                                  text: " para a redefinição de senha",
+                                  style: TextStyle(color: Colors.black),
+                                ),
                               ],
                             ),
                           ),
@@ -158,9 +197,18 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
                                   borderRadius: BorderRadius.circular(8),
                                   color: Colors.white,
                                   border: _erroEmail.isNotEmpty
-                                      ? Border.all(color: const Color(0xFFE53E3E), width: 1.5)
+                                      ? Border.all(
+                                          color: const Color(0xFFE53E3E),
+                                          width: 1.5,
+                                        )
                                       : null,
-                                  boxShadow: const [BoxShadow(color: Color(0x1C000000), blurRadius: 3, offset: Offset(0, 1))],
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x1C000000),
+                                      blurRadius: 3,
+                                      offset: Offset(0, 1),
+                                    ),
+                                  ],
                                 ),
                                 child: TextField(
                                   controller: _emailController,
@@ -168,29 +216,66 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
                                   onChanged: (_) => _avaliarEmail(),
                                   decoration: const InputDecoration(
                                     hintText: "Email",
-                                    hintStyle: TextStyle(color: Color(0xFF2D3748), fontSize: 15),
-                                    prefixIcon: Icon(Icons.email_outlined, color: Color(0xFF718096), size: 20),
+                                    hintStyle: TextStyle(
+                                      color: Color(0xFF2D3748),
+                                      fontSize: 15,
+                                    ),
+                                    prefixIcon: Icon(
+                                      Icons.email_outlined,
+                                      color: Color(0xFF718096),
+                                      size: 20,
+                                    ),
                                     border: InputBorder.none,
-                                    contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 15,
+                                      vertical: 14,
+                                    ),
                                   ),
                                 ),
                               ),
                               if (_erroEmail.isNotEmpty)
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 4, left: 4),
-                                  child: Text(_erroEmail, style: const TextStyle(color: Color(0xFFE53E3E), fontSize: 11)),
+                                  padding: const EdgeInsets.only(
+                                    top: 4,
+                                    left: 4,
+                                  ),
+                                  child: Text(
+                                    _erroEmail,
+                                    style: const TextStyle(
+                                      color: Color(0xFFE53E3E),
+                                      fontSize: 11,
+                                    ),
+                                  ),
                                 ),
                               const SizedBox(height: 32),
                               Center(
                                 child: InkWell(
                                   onTap: _carregando ? null : _avancar,
                                   child: Container(
-                                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.white),
-                                    padding: const EdgeInsets.symmetric(horizontal: 43, vertical: 15),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.white,
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 43,
+                                      vertical: 15,
+                                    ),
                                     child: _carregando
-                                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                                        : const Text("Próximo",
-                                            style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold)),
+                                        ? const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                            ),
+                                          )
+                                        : const Text(
+                                            "Próximo",
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                   ),
                                 ),
                               ),
@@ -204,7 +289,10 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
               ),
               Container(
                 color: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 29, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 29,
+                  vertical: 20,
+                ),
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
@@ -212,8 +300,14 @@ class RedefinirSenhaPsi2State extends State<RedefinirSenhaPsi2> {
                       alignment: Alignment.centerLeft,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Text("Anterior",
-                            style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold)),
+                        child: const Text(
+                          "Anterior",
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                     Row(

@@ -12,6 +12,8 @@ import 'home_cards.dart';
 import 'modal_ajuda.dart';
 import '../Ranking/Conquistas.dart';
 import '../../chat/Historias.dart';
+import '../Diary/Diario.dart';
+import '../Exercicios/meditacao.dart';
 
 class TelaInicial extends StatefulWidget {
   const TelaInicial({super.key});
@@ -70,6 +72,10 @@ class TelaInicialState extends State<TelaInicial> {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const Historias()));
             return;
           }
+          if (i == 4) {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const ExerciciosPage()));
+            return;
+          }
           setState(() => _navIndex = i);
         }),
       ),
@@ -97,7 +103,15 @@ class TelaInicialState extends State<TelaInicial> {
         ),
         Positioned(
           left: 0, right: 0, bottom: 88 + bp,
-          child: const Center(child: BookFab()),
+          child: Center(
+            child: GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const Diario()),
+              ),
+              child: const BookFab(),
+            ),
+          ),
         ),
       ]),
     );
