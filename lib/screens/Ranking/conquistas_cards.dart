@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'conquistas_widgets.dart';
+import '../Home/perfil_paciente_screen.dart';
 
 // ─── Card: Perfil + Nível ─────────────────────────────────────────────────────
 class CardPerfil extends StatelessWidget {
@@ -25,17 +26,20 @@ class CardPerfil extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
           child: Row(
             children: [
-              Container(
-                width: 80, height: 80,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFF6E32D8),
-                  border: Border.all(color: Colors.white, width: 2),
-                ),
-                child: ClipOval(
-                  child: fotoPath != null && File(fotoPath!).existsSync()
-                    ? Image.file(File(fotoPath!), fit: BoxFit.cover)
-                    : Image.network(_avatarUrl, fit: BoxFit.cover),
+              GestureDetector(
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PerfilPacienteScreen())),
+                child: Container(
+                  width: 80, height: 80,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFF6E32D8),
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                  child: ClipOval(
+                    child: fotoPath != null && File(fotoPath!).existsSync()
+                      ? Image.file(File(fotoPath!), fit: BoxFit.cover)
+                      : Image.network(_avatarUrl, fit: BoxFit.cover),
+                  ),
                 ),
               ),
               const SizedBox(width: 14),

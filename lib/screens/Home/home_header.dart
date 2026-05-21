@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'home_widgets.dart';
+import 'perfil_paciente_screen.dart';
 
 // ─── FAB central ─────────────────────────────────────────────────────────────
 class BookFab extends StatelessWidget {
@@ -71,16 +72,19 @@ class HomeHeader extends StatelessWidget {
           ),
           Positioned(
             right: 20, bottom: 12,
-            child: Container(
-              width: rClamp(w, 0.15, 58, 70), height: rClamp(w, 0.15, 58, 70),
-              decoration: BoxDecoration(
-                color: const Color(0xFF6E32D8), shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 2),
-              ),
-              child: ClipOval(
-                child: fotoPath != null && File(fotoPath!).existsSync()
-                  ? Image.file(File(fotoPath!), fit: BoxFit.cover)
-                  : Image.network(_imgAvatar, fit: BoxFit.cover),
+            child: GestureDetector(
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PerfilPacienteScreen())),
+              child: Container(
+                width: rClamp(w, 0.15, 58, 70), height: rClamp(w, 0.15, 58, 70),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF6E32D8), shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+                child: ClipOval(
+                  child: fotoPath != null && File(fotoPath!).existsSync()
+                    ? Image.file(File(fotoPath!), fit: BoxFit.cover)
+                    : Image.network(_imgAvatar, fit: BoxFit.cover),
+                ),
               ),
             ),
           ),

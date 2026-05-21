@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../screens/Home/home_header.dart';
 import '../screens/Home/modal_ajuda.dart';
 import '../screens/Ranking/Conquistas.dart';
+import '../screens/Home/perfil_paciente_screen.dart';
+import '../screens/Exercicios/meditacao.dart';
 import 'chat_screen.dart';
 import 'mensagens_screen.dart';
 
@@ -98,6 +100,10 @@ class _GruposScreenState extends State<GruposScreen> {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const Conquistas()));
               return;
             }
+            if (i == 4) {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ExerciciosPage()));
+              return;
+            }
             setState(() => _navIndex = i);
           },
         ),
@@ -121,17 +127,20 @@ class _GruposScreenState extends State<GruposScreen> {
                       Shadow(color: Color(0x26000000), offset: Offset(0, 6), blurRadius: 8),
                     ],
                   )),
-              Container(
-                width: 48, height: 48,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF6E32D8),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
-                ),
-                child: ClipOval(
-                  child: Image.network(
-                    'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png',
-                    fit: BoxFit.cover,
+              GestureDetector(
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PerfilPacienteScreen())),
+                child: Container(
+                  width: 48, height: 48,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF6E32D8),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                  child: ClipOval(
+                    child: Image.network(
+                      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png',
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),

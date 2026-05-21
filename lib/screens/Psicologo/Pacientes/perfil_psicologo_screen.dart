@@ -2,6 +2,7 @@
 // Tela de Perfil do Psicólogo — fiel ao Figma (node 293:4646)
 
 import 'package:flutter/material.dart';
+import '../../PsiOuPac.dart';
 
 class PerfilPsicologoScreen extends StatelessWidget {
   const PerfilPsicologoScreen({super.key});
@@ -361,6 +362,59 @@ class _MenuItem extends StatelessWidget {
   }
 }
 
+// ── Confirmar saída ──────────────────────────────────────────────────────────
+void _confirmarSaida(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierColor: Colors.black45,
+    builder: (_) => Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 40),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          RichText(
+            textAlign: TextAlign.center,
+            text: const TextSpan(
+              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.w500),
+              children: [
+                TextSpan(text: 'Tem certeza que deseja fechar o '),
+                TextSpan(text: 'Lumina', style: TextStyle(color: Color(0xFF4E79D1), fontWeight: FontWeight.w700)),
+                TextSpan(text: '?'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity, height: 46,
+            child: ElevatedButton(
+              onPressed: () => Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const PsiOuPac()), (_) => false),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFF6B6B), foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+              ),
+              child: const Text('Sair', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity, height: 46,
+            child: OutlinedButton(
+              onPressed: () => Navigator.pop(context),
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Color(0xFFCCCCCC)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+              ),
+              child: const Text('Voltar', style: TextStyle(fontSize: 16, color: Colors.black54, fontWeight: FontWeight.w500)),
+            ),
+          ),
+        ]),
+      ),
+    ),
+  );
+}
+
 // ── Botão Sair ───────────────────────────────────────────────────────────────
 class _LogoutButton extends StatelessWidget {
   @override
@@ -368,9 +422,7 @@ class _LogoutButton extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 21),
       child: GestureDetector(
-        onTap: () {
-          // TODO: lógica de logout
-        },
+        onTap: () => _confirmarSaida(context),
         child: Container(
           height: 49,
           decoration: BoxDecoration(

@@ -6,6 +6,8 @@ import '../Home/home_header.dart';
 import '../Home/modal_ajuda.dart';
 import '../Home/home_widgets.dart';
 import '../Ranking/Conquistas.dart';
+import '../../chat/Historias.dart';
+import '../Home/perfil_paciente_screen.dart';
 
 class ExerciciosPage extends StatefulWidget {
   const ExerciciosPage({super.key});
@@ -74,6 +76,7 @@ class _ExerciciosPageState extends State<ExerciciosPage>
           if (i == 2) { showModalAjuda(context); return; }
           if (i == 0) { Navigator.pushNamedAndRemoveUntil(context, '/home', (r) => false); return; }
           if (i == 1) { Navigator.push(context, MaterialPageRoute(builder: (_) => const Conquistas())); return; }
+          if (i == 3) { Navigator.push(context, MaterialPageRoute(builder: (_) => const Historias())); return; }
           setState(() => _navIndex = i);
         }),
       ),
@@ -111,10 +114,13 @@ class _ExerciciosPageState extends State<ExerciciosPage>
                       color: const Color(0xFF6E32D8), shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
-                    child: ClipOval(child: Image.network(
-                      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png',
-                      fit: BoxFit.cover,
-                    )),
+                    child: GestureDetector(
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PerfilPacienteScreen())),
+                      child: ClipOval(child: Image.network(
+                        'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png',
+                        fit: BoxFit.cover,
+                      )),
+                    ),
                   ),
                 ],
               ),

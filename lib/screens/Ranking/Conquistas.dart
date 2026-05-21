@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../Home/home_header.dart';
 import '../Home/modal_ajuda.dart';
 import '../../chat/Historias.dart';
+import '../Exercicios/meditacao.dart';
 import 'conquistas_header.dart';
 import 'conquistas_cards.dart';
 
@@ -66,6 +67,10 @@ class ConquistasState extends State<Conquistas> with TickerProviderStateMixin {
             if (i == 0) { Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false); return; }
             if (i == 3) {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const Historias()));
+              return;
+            }
+            if (i == 4) {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ExerciciosPage()));
               return;
             }
             setState(() => _navIndex = i);
