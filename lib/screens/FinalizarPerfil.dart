@@ -82,42 +82,22 @@ class FinalizarPerfilState extends State<FinalizarPerfil>
     }
 
     setState(() => _carregando = true);
-    bool sucesso = false;
+    await Future.delayed(const Duration(milliseconds: 500));
 
-    try {
-      final response = await http.post(
-        Uri.parse('${widget.baseUrl}/cadastro'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'email':     widget.email,
-          'senha':     widget.senha,
-          'numero':    widget.numero,
-          'nome':      nome,
-          'sobrenome': sobrenome,
-          'tipo':      'paciente',
-        }),
-      );
+    // MODO APRESENTAÇÃO: cadastro local sem API
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('lumina_token', 'demo_token');
+    await prefs.setString('lumina_usuario', jsonEncode({
+      'nome': nome,
+      'sobrenome': sobrenome,
+      'email': widget.email,
+      'tipo': 'paciente',
+    }));
+    if (_foto != null) await prefs.setString('lumina_foto', _foto!.path);
 
-      if (!mounted) return;
-      final dados = jsonDecode(response.body) as Map<String, dynamic>;
-
-      if (response.statusCode == 201 && dados['sucesso'] == true) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('lumina_token',   dados['token']);
-        await prefs.setString('lumina_usuario', jsonEncode(dados['usuario']));
-        if (_foto != null) await prefs.setString('lumina_foto', _foto!.path);
-        _snackBar('Cadastro realizado com sucesso!', erro: false);
-        sucesso = true;
-      } else {
-        _snackBar(dados['mensagem'] ?? 'Erro ao cadastrar.', erro: true);
-      }
-    } catch (_) {
-      if (mounted) _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
-    } finally {
-      if (mounted) setState(() => _carregando = false);
-    }
-
-    if (sucesso && mounted) {
+    if (mounted) {
+      setState(() => _carregando = false);
+      _snackBar('Cadastro realizado com sucesso!', erro: false);
       await Future.delayed(const Duration(milliseconds: 600));
       if (mounted) Navigator.pushNamedAndRemoveUntil(context, '/home', (r) => false);
     }

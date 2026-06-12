@@ -1,6 +1,7 @@
 // lib/screens/Psicologo/Pacientes/MeusPacientesPsicologo.dart — V2
 
 import 'package:flutter/material.dart';
+import '../Diary/TelaAgendaPsicologo.dart';
 import 'DiariosPsicologo.dart';
 import 'ConversasPsicologo.dart';
 import 'PerfilPacientePsicologo.dart';
@@ -109,7 +110,7 @@ class _State extends State<MeusPacientesPsicologo> {
         index: 1,
         onTap: (i) {
           if (i == 0) Navigator.pushNamedAndRemoveUntil(context, '/homePsicologo', (r) => false);
-          if (i == 2) Navigator.pushNamedAndRemoveUntil(context, '/homePsicologo', (r) => false);
+          if (i == 2) { Navigator.push(context, MaterialPageRoute(builder: (_) => const TelaAgendaPsicologo())); return; }
         },
       ),
       body: Column(children: [

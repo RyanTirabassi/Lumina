@@ -83,7 +83,7 @@ class HomeHeader extends StatelessWidget {
                 child: ClipOval(
                   child: fotoPath != null && File(fotoPath!).existsSync()
                     ? Image.file(File(fotoPath!), fit: BoxFit.cover)
-                    : Image.network(_imgAvatar, fit: BoxFit.cover),
+                    : Image.asset('assets/AVATAR_PACIENTE.png', fit: BoxFit.cover),
                 ),
               ),
             ),
@@ -95,10 +95,10 @@ class HomeHeader extends StatelessWidget {
         color: screenBg,
         height: sceneH, width: double.infinity,
         child: Stack(clipBehavior: Clip.hardEdge, children: [
-          Positioned.fill(child: Image.network(_imgBg, fit: BoxFit.fill)),
+          // fundo removido — usando gradiente
           Positioned(
             right: -6, bottom: 8,
-            child: Image.network(_imgChar, height: rClamp(w, 0.56, 190, 240), fit: BoxFit.contain),
+            child: Image.asset('assets/SOFA.png', height: rClamp(w, 0.56, 190, 240), fit: BoxFit.contain),
           ),
           Positioned(
             left: 26, top: sceneH * 0.18, width: w * 0.52,

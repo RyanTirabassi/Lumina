@@ -38,42 +38,18 @@ class TelaDeLoginPsicologoState extends State<TelaDeLoginPsicologo> {
     final senha = _senhaController.text;
     final cip = _cipController.text.trim();
 
-    if (email.isEmpty || senha.isEmpty || cip.isEmpty) {
-      _snackBar('Preencha email, senha e CIP.', erro: true);
-      return;
-    }
-
     setState(() => _carregando = true);
-    bool sucesso = false;
-
-    try {
-      final response = await http.post(
-        Uri.parse('$_baseUrl/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email, 'senha': senha, 'cip': cip}),
-      );
-
-      if (!mounted) return;
-      final dados = jsonDecode(response.body) as Map<String, dynamic>;
-
-      if (response.statusCode == 200 && dados['sucesso'] == true) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('lumina_token', dados['token']);
-        await prefs.setString('lumina_usuario', jsonEncode(dados['usuario']));
-        _snackBar('Login realizado com sucesso!', erro: false);
-        sucesso = true;
-      } else {
-        _snackBar(dados['mensagem'] ?? 'Credenciais inválidas.', erro: true);
-      }
-    } catch (_) {
-      if (mounted)
-        _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
-    } finally {
-      if (mounted) setState(() => _carregando = false);
-    }
-
-    if (sucesso && mounted) {
-      await Future.delayed(const Duration(milliseconds: 800));
+    await Future.delayed(const Duration(milliseconds: 500));
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('lumina_token', 'demo_token_psi');
+    await prefs.setString('lumina_usuario', jsonEncode({
+      'nome': 'Dr. Marcelo', 'sobrenome': 'Diogo',
+      'email': 'psicologo@lumina.com', 'tipo': 'psicologo',
+    }));
+    if (mounted) {
+      setState(() => _carregando = false);
+      _snackBar('Login realizado com sucesso!', erro: false);
+      await Future.delayed(const Duration(milliseconds: 600));
       if (mounted) Navigator.pushReplacementNamed(context, '/homePsicologo');
     }
   }

@@ -108,10 +108,7 @@ class HistoriasState extends State<Historias> {
                       border: Border.all(color: Colors.white, width: 2),
                     ),
                     child: ClipOval(
-                      child: Image.network(
-                        'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png',
-                        fit: BoxFit.cover,
-                      ),
+                      child: Image.asset('assets/AVATAR_PACIENTE.png', fit: BoxFit.cover),
                     ),
                   ),
                 ),

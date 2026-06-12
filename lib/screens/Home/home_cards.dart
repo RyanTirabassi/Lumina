@@ -6,7 +6,7 @@ import 'home_widgets.dart';
 // ─── Card: Atividade Recomendada ──────────────────────────────────────────────
 class CardAtividade extends StatelessWidget {
   const CardAtividade({super.key});
-  static const _imgIcon = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/h9396ok1_expires_30_days.png';
+  // ícone local
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +17,7 @@ class CardAtividade extends StatelessWidget {
         const SectionTag('Atividade Recomendada'),
         const Spacer(),
         Row(children: [
-          Image.network(_imgIcon, width: rClamp(w, 0.16, 60, 76), fit: BoxFit.contain),
+          Image.asset('assets/icons/Brain.png', width: rClamp(w, 0.16, 60, 76), fit: BoxFit.contain),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
@@ -61,9 +61,9 @@ class CardProgresso extends StatelessWidget {
         const SectionTag('Seu Progresso'),
         const SizedBox(height: 17),
         const Expanded(child: Row(children: [
-          StatusItem('https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/jhhyt3h8_expires_30_days.png', 'Sequência', '5 Dias'),
-          StatusItem('https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/qzvvlj0q_expires_30_days.png', 'Conquista', '3 de 10'),
-          StatusItem('https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/5jry0av0_expires_30_days.png', 'Pontos',    '250'),
+          StatusItem('assets/icons/Today.png', 'Sequência', '5 Dias'),
+          StatusItem('assets/icons/Brain.png', 'Conquista', '3 de 10'),
+          StatusItem('assets/icons/Heart.png', 'Pontos',    '250'),
         ])),
       ]),
     );

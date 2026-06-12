@@ -14,8 +14,7 @@ class PerfilPacienteScreen extends StatefulWidget {
 
 class _PerfilPacienteScreenState extends State<PerfilPacienteScreen> {
   static const _teal = Color(0xFF4ECDC4);
-  static const _avatarUrl =
-      'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png';
+  // avatar → asset local
 
   String _nome = 'Felipe Emanuel';
   String? _fotoPath;
@@ -114,7 +113,7 @@ class _PerfilPacienteScreenState extends State<PerfilPacienteScreen> {
           child: ClipOval(
             child: _fotoPath != null && File(_fotoPath!).existsSync()
                 ? Image.file(File(_fotoPath!), fit: BoxFit.cover)
-                : Image.network(_avatarUrl, fit: BoxFit.cover),
+                : Image.asset('assets/AVATAR_PACIENTE.png', fit: BoxFit.cover),
           ),
         ),
         Positioned(

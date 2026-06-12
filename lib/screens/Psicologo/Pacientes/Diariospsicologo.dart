@@ -2,6 +2,7 @@
 // Tab "Diários" — entradas de diário compartilhadas pelos pacientes
 
 import 'package:flutter/material.dart';
+import '../Diary/TelaAgendaPsicologo.dart';
 import 'MeusPacientesPsicologo.dart';
 import 'ConversasPsicologo.dart';
 
@@ -68,7 +69,7 @@ class _DiariosPsicologoState extends State<DiariosPsicologo> {
       extendBody: true,
       bottomNavigationBar: _BottomNavPsi(index: 1, onTap: (i) {
         if (i == 0) Navigator.pushNamedAndRemoveUntil(context, '/homePsicologo', (r) => false);
-        if (i == 2) Navigator.pushNamedAndRemoveUntil(context, '/homePsicologo', (r) => false);
+        if (i == 2) { Navigator.push(context, MaterialPageRoute(builder: (_) => const TelaAgendaPsicologo())); return; }
       }),
       body: Column(children: [
         // ── Header ──────────────────────────────────────────────────────────

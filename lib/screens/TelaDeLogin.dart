@@ -32,48 +32,19 @@ class TelaDeLoginState extends State<TelaDeLogin> {
 
   // ── Lógica de login integrada com a API ──────────────────────────────────
   Future<void> _login() async {
-    final email = _emailController.text.trim();
-    final senha = _senhaController.text;
-
-    if (email.isEmpty || senha.isEmpty) {
-      _snackBar('Preencha email e senha.', erro: true);
-      return;
-    }
-
     setState(() => _carregando = true);
-    bool sucesso = false;
-
-    try {
-      final response = await http.post(
-        Uri.parse('$_baseUrl/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'email': email, 'senha': senha}),
-      );
-
-      if (!mounted) return;
-      final dados = jsonDecode(response.body) as Map<String, dynamic>;
-
-      if (response.statusCode == 200 && dados['sucesso'] == true) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('lumina_token', dados['token']);
-        await prefs.setString('lumina_usuario', jsonEncode(dados['usuario']));
-        _snackBar('Login realizado com sucesso!', erro: false);
-        sucesso = true;
-      } else {
-        _snackBar(dados['mensagem'] ?? 'Email ou senha inválidos.', erro: true);
-      }
-    } catch (_) {
-      if (mounted)
-        _snackBar('Erro de conexão. Verifique sua internet.', erro: true);
-    } finally {
-      if (mounted) setState(() => _carregando = false);
-    }
-
-    // Navega fora do try/catch para não gerar falso erro
-    if (sucesso && mounted) {
-      await Future.delayed(const Duration(milliseconds: 800));
-      if (mounted)
-        Navigator.pushReplacementNamed(context, '/comoEstaSeSentindo');
+    await Future.delayed(const Duration(milliseconds: 500));
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('lumina_token', 'demo_token');
+    await prefs.setString('lumina_usuario', jsonEncode({
+      'nome': 'Felipe', 'sobrenome': 'Emanuel',
+      'email': 'demo@lumina.com', 'tipo': 'paciente',
+    }));
+    if (mounted) {
+      setState(() => _carregando = false);
+      _snackBar('Login realizado com sucesso!', erro: false);
+      await Future.delayed(const Duration(milliseconds: 600));
+      if (mounted) Navigator.pushReplacementNamed(context, '/comoEstaSeSentindo');
     }
   }
 
@@ -402,8 +373,8 @@ class TelaDeLoginState extends State<TelaDeLogin> {
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(10),
-                                child: Image.network(
-                                  "https://www.google.com/favicon.ico",
+                                child: Image.asset(
+                                  'assets/Logo-Google.png',
                                   width: 28,
                                   height: 28,
                                   fit: BoxFit.contain,

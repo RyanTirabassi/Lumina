@@ -125,7 +125,7 @@ class StatusItem extends StatelessWidget {
           boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.14), blurRadius: 13, offset: const Offset(0, 7))],
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Image.network(img, width: rClamp(w, 0.105, 40, 54), fit: BoxFit.contain),
+          Image.asset(img, width: rClamp(w, 0.105, 40, 54), fit: BoxFit.contain),
           SizedBox(height: rClamp(w, 0.045, 16, 24)),
           Text(label, style: TextStyle(fontSize: rClamp(w, 0.03, 11.5, 14), height: 1)),
           SizedBox(height: rClamp(w, 0.02, 7, 10)),

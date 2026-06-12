@@ -11,7 +11,7 @@ class CardPerfil extends StatelessWidget {
   final String? fotoPath;
   const CardPerfil({super.key, this.nome = '', this.sobrenome = '', this.fotoPath});
 
-  static const _avatarUrl = 'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/dl4ykyfq_expires_30_days.png';
+  // avatar → asset local
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +38,7 @@ class CardPerfil extends StatelessWidget {
                   child: ClipOval(
                     child: fotoPath != null && File(fotoPath!).existsSync()
                       ? Image.file(File(fotoPath!), fit: BoxFit.cover)
-                      : Image.network(_avatarUrl, fit: BoxFit.cover),
+                      : Image.asset('assets/AVATAR_PACIENTE.png', fit: BoxFit.cover),
                   ),
                 ),
               ),

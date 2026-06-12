@@ -8,10 +8,11 @@ class ConquistasHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final statusH = MediaQuery.paddingOf(context).top;
     return Container(
       width: double.infinity,
       color: cTeal,
-      padding: const EdgeInsets.only(top: 53, left: 17, bottom: 16),
+      padding: EdgeInsets.only(top: statusH + 16, left: 17, bottom: 16),
       child: const Text('Conquistas',
           style: TextStyle(
             color: Colors.white,

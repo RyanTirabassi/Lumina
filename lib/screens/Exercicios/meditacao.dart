@@ -116,10 +116,7 @@ class _ExerciciosPageState extends State<ExerciciosPage>
                     ),
                     child: GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PerfilPacienteScreen())),
-                      child: ClipOval(child: Image.network(
-                        'https://storage.googleapis.com/tagjs-prod.appspot.com/v1/FaLwaFUZ2Z/re77cam5_expires_30_days.png',
-                        fit: BoxFit.cover,
-                      )),
+                      child: ClipOval(child: Image.asset('assets/AVATAR_PACIENTE.png', fit: BoxFit.cover)),
                     ),
                   ),
                 ],
